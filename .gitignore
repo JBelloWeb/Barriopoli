@@ -29,3 +29,5 @@ Thumbs.db
 /vendor
 /storage/backups
 /tests
+# Dump con datos reales (usuarios y eventos): no subir al repo publico
+/database/barriopoli_completo.sql

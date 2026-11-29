@@ -42,6 +42,16 @@ class Barrio extends Model
         return $this->hasMany(Evento::class);
     }
 
+    public function articulos(): HasMany
+    {
+        return $this->hasMany(Articulo::class);
+    }
+
+    public function fotos(): HasMany
+    {
+        return $this->hasMany(FotoBarrio::class);
+    }
+
     public function scopeQueContiene(Builder $query, float $latitud, float $longitud): Builder
     {
         return $query->whereRaw(

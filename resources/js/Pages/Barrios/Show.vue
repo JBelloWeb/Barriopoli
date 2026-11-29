@@ -1,11 +1,12 @@
 <script setup>
 import { computed } from 'vue'
-import { usePage, Link } from '@inertiajs/vue3'
+import { usePage, useRemember, Link } from '@inertiajs/vue3'
 import AppLayout from '@/layouts/AppLayout.vue'
 import MapaLayout from '@/layouts/MapaLayout.vue'
 import FavoritoBoton from '@/components/FavoritoBoton.vue'
 import MiBarrioBoton from '@/components/MiBarrioBoton.vue'
 import SiluetaBarrio from '@/components/marca/SiluetaBarrio.vue'
+import BlogBarrio from '@/components/blog/BlogBarrio.vue'
 import Icono from '@/components/ui/Icono.vue'
 import { nombreLegible } from '@/lib/texto'
 
@@ -18,6 +19,7 @@ const props = defineProps({
 
 const page = usePage()
 const nombre = computed(() => nombreLegible(props.barrio.nombre))
+const blogAbierto = useRemember(false, `blog-abierto:${props.barrio.id}`)
 </script>
 
 <template>
@@ -39,9 +41,21 @@ const nombre = computed(() => nombreLegible(props.barrio.nombre))
                 <Icono nombre="mas" class="size-7" />
             </Link>
         </div>
-        <div v-if="page.props.auth.user" class="mt-3 flex items-center gap-2">
-            <MiBarrioBoton :barrio="barrio" />
-            <FavoritoBoton :barrio="barrio" />
+        <div class="mt-3 flex items-center gap-2">
+            <template v-if="page.props.auth.user">
+                <MiBarrioBoton :barrio="barrio" />
+                <FavoritoBoton :barrio="barrio" />
+            </template>
+            <button
+                type="button"
+                class="ml-auto flex min-h-11 items-center gap-2 rounded-full bg-durazno-200 px-4 font-bold text-violeta-700 transition hover:bg-durazno-400/60 active:scale-95 motion-reduce:transition-none"
+                :aria-expanded="blogAbierto"
+                @click="blogAbierto = !blogAbierto"
+            >
+                <Icono nombre="libro" class="size-5" />
+                Blog
+            </button>
         </div>
     </div>
+    <BlogBarrio :key="barrio.id" v-model="blogAbierto" :barrio="barrio" />
 </template>

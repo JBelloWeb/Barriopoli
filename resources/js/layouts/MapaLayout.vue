@@ -451,7 +451,7 @@ onBeforeUnmount(() => {
             :categorias="categoriasDelBarrio"
             class="relative z-10 shrink-0 border-b border-lila-200 bg-lila-100"
         />
-        <div class="relative min-h-0 flex-1">
+        <div id="area-mapa" class="relative min-h-0 flex-1">
             <div class="absolute inset-0">
                 <div ref="contenedor" class="h-full w-full"></div>
             </div>

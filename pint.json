@@ -1,0 +1,28 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "fully_qualified_strict_types": {
+            "import_symbols": true,
+            "phpdoc_tags": []
+        },
+        "general_phpdoc_tag_rename": false,
+        "no_empty_phpdoc": false,
+        "no_superfluous_phpdoc_tags": false,
+        "no_trailing_whitespace_in_comment": false,
+        "phpdoc_align": false,
+        "phpdoc_inline_tag_normalizer": false,
+        "phpdoc_no_access": false,
+        "phpdoc_no_package": false,
+        "phpdoc_no_useless_inheritdoc": false,
+        "phpdoc_order": false,
+        "phpdoc_scalar": false,
+        "phpdoc_separation": false,
+        "phpdoc_single_line_var_spacing": false,
+        "phpdoc_tag_type": false,
+        "phpdoc_trim": false,
+        "phpdoc_types": false,
+        "phpdoc_var_without_name": false,
+        "single_line_comment_spacing": false,
+        "single_line_comment_style": false
+    }
+}

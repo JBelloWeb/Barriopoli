@@ -54,14 +54,15 @@ npm run build
 
 Para abrirla: en Laragon, **Menú → Recargar** y entrá a `http://barriopoli.test`. Sin Laragon: `php artisan serve` y entrá a `http://127.0.0.1:8000`.
 
-### Blog del barrio (opcional)
+### Blog del barrio
 
-El contenido del blog no está en el repo (`database/seeders/blog/` está en `.gitignore`). Para cargarlo:
+El contenido del blog está en `database/seeders/blog/` (por ahora, Villa del Parque). Para cargarlo:
 
-1. Copiá cada carpeta de barrio a `database/seeders/blog/{slug-del-barrio}/`, por ejemplo `database/seeders/blog/villa-del-parque/`, con su `articulos.json`, su `fotos.json` si tiene, y las imágenes.
-2. Corré `php artisan db:seed --class=BlogSeeder`.
+```bash
+php artisan db:seed --class=BlogSeeder
+```
 
-Si un artículo ya existe con el mismo título, el seeder lo saltea, así que se puede correr más de una vez.
+Para sumar otro barrio, creá `database/seeders/blog/{slug-del-barrio}/` con su `articulos.json`, su `fotos.json` si tiene, y las imágenes. Si un artículo ya existe con el mismo título, el seeder lo saltea, así que se puede correr más de una vez.
 
 ## Cuentas
 

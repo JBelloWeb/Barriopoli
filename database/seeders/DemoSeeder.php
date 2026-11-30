@@ -37,6 +37,7 @@ class DemoSeeder extends Seeder
             $teatro = $this->usuario('teatro', 'Lucía Ferreyra', Rol::Emprendedor, 'Teatro del Pasaje');
             $feria = $this->usuario('feria', 'Martín Ocampo', Rol::Emprendedor, 'Feria Jacarandá');
             $vecina = $this->usuario('vecina', 'Sofía Paz', Rol::Vecino);
+            $this->usuario('moderador', 'Moderación Demo', Rol::Moderador);
 
             $categoria = Categoria::pluck('id', 'slug');
             $eventos = [];

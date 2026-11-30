@@ -15,17 +15,21 @@ export const pastillasEvento = (inicio, fin) => {
     if (!fin) return [...pastillas, `${horaCorta(inicio)} h`];
 
     const duracion = new Date(fin) - new Date(inicio);
-    
+
     //POr si un evento ocupa más de un día
     if (formatearDia(inicio) === formatearDia(fin) || duracion <= DOCE_HORAS_MS) {
-      return [...pastillas, `${horaCorta(inicio)} a ${horaCorta(fin)} h`]
+        return [...pastillas, `${horaCorta(inicio)} a ${horaCorta(fin)} h`];
     }
-    return [...pastillas, `${horaCorta(inicio)} h`, `hasta ${formatearDia(fin).replace(',', '')}`]
-}
+    return [...pastillas, `${horaCorta(inicio)} h`, `hasta ${formatearDia(fin).replace(',', '')}`];
+};
 
 export const formatearEvento = (inicio, fin) => {
-  const desde = `${formatearDia(inicio)} · ${formatearHora(inicio)}`;
-  if (!fin) return desde;
-  const mismoDia = formatearDia(inicio) === formatearDia(fin);
-  return mismoDia ? `${desde} a ${formatearHora(fin)}` : `${desde} al ${formatearDia(fin)} · ${formatearHora(fin)}`;
-}
+    const desde = `${formatearDia(inicio)} · ${formatearHora(inicio)}`;
+    if (!fin) return desde;
+    const mismoDia = formatearDia(inicio) === formatearDia(fin);
+    return mismoDia ? `${desde} a ${formatearHora(fin)}` : `${desde} al ${formatearDia(fin)} · ${formatearHora(fin)}`;
+};
+
+const fechaLarga = new Intl.DateTimeFormat('es-AR', { timeZone: zona, day: 'numeric', month: 'long', year: 'numeric' });
+
+export const formatearFechaLarga = (iso) => limpiar(fechaLarga.format(new Date(iso)));

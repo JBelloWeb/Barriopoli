@@ -13,7 +13,7 @@
 
     <meta name="description" content="Todo lo que pasa, a la vuelta. Eventos, emprendimientos y vida de tu barrio.">
     <meta name="apple-mobile-web-app-title" content="Barriopoli">
-   
+
     <link rel="preload" href="/fonts/Rosario-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 

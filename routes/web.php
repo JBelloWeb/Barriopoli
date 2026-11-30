@@ -8,16 +8,14 @@ use App\Http\Controllers\EventoController;
 use App\Http\Controllers\FavoritoController;
 use App\Http\Controllers\GeocodificacionController;
 use App\Http\Controllers\MiBarrioController;
-use App\Http\Controllers\PerfilController;
-use App\Http\Controllers\SolicitudEmprendedorController;
 use App\Http\Controllers\Moderacion\CategoriaController;
 use App\Http\Controllers\Moderacion\EventoController as ModeracionEventoController;
 use App\Http\Controllers\Moderacion\PanelController;
 use App\Http\Controllers\Moderacion\SolicitudController;
 use App\Http\Controllers\Moderacion\UsuarioController;
-
+use App\Http\Controllers\PerfilController;
+use App\Http\Controllers\SolicitudEmprendedorController;
 use App\Models\Barrio;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -26,8 +24,7 @@ Route::get('/', function (Request $request) {
     $slug = $request->user()?->barrioPropio()->value('slug');
 
     return $slug ? to_route('barrios.show', $slug) : to_route('barrios.index');
-})->name( 'inicio');
-
+})->name('inicio');
 
 Route::get('/logout', fn (Request $request) => $request->user() ? to_route('perfil') : to_route('barrios.index'))->name('logout.get');
 Route::get('/barrios', [BarrioController::class, 'index'])->name('barrios.index');
@@ -38,7 +35,6 @@ Route::get('/geo/barrios.json', BarrioGeoController::class)->name('geo.barrios')
 Route::get('/eventos', [EventoController::class, 'index'])->name('eventos.index');
 Route::get('/eventos/{evento}', [EventoController::class, 'show'])->whereNumber('evento')->name('eventos.show');
 
-
 Route::get('/emprendimientos/{emprendedor}', [EmprendimientoController::class, 'show'])->whereNumber('emprendedor')->name('emprendimientos.show');
 Route::get('/eventos/{evento}/calendario.ics', [AgendaController::class, 'exportarEvento'])->whereNumber('evento')->name('eventos.ics');
 
@@ -48,7 +44,6 @@ Route::middleware('auth')->group(function () {
     // Rutas de Fortify
     Route::get('/perfil/editar', [PerfilController::class, 'edit'])->name('perfil.edit');
 
-    
     // Favoritos y Mi barrio
     Route::put('/favoritos/{barrio:slug}', [FavoritoController::class, 'update'])->name('favoritos.update');
     Route::delete('/favoritos/{barrio:slug}', [FavoritoController::class, 'destroy'])->name('favoritos.destroy');
@@ -78,8 +73,6 @@ Route::middleware('auth')->group(function () {
     });
 
 });
-
-
 
 Route::middleware(['auth', 'can:moderar'])->prefix('moderacion')->name('moderacion.')->group(function () {
     Route::get('/', [PanelController::class, 'index'])->name('index');

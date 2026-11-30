@@ -76,7 +76,7 @@ class EventoController extends Controller
             ->setStatusCode(201)
             ->header('Location', route('api.v1.eventos.show', $evento));
     }
-    
+
     public function update(EventoRequest $request, Evento $evento, GuardarEvento $guardar): EventoResource
     {
         return EventoResource::make($guardar->actualizar($request, $evento)->load(WebEventoController::RELACIONES));

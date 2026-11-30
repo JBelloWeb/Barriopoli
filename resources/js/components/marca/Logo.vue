@@ -1,20 +1,17 @@
 <script setup>
-  import Isotipo from '@/components/marca/Isotipo.vue'
+import Isotipo from '@/components/marca/Isotipo.vue';
 
-  defineProps({
+defineProps({
     orientacion: { type: String, default: 'horizontal', validator: (v) => ['horizontal', 'apilado'].includes(v) },
-  })
+});
 </script>
 
 <template>
-  <span
-    class="inline-flex items-center text-violeta-500"
-    :class="orientacion === 'apilado' ? 'flex-col gap-3' : 'gap-2'"
-  >
-    <Isotipo :class="orientacion === 'apilado' ? 'h-20 w-auto' : 'h-8 w-auto'" />
     <span
-      class="titulo-marca"
-      :class="orientacion === 'apilado' ? 'text-5xl' : 'text-2xl'"
-    >Barriopoli</span>
-  </span>
+        class="inline-flex items-center text-violeta-500"
+        :class="orientacion === 'apilado' ? 'flex-col gap-3' : 'gap-2'"
+    >
+        <Isotipo :class="orientacion === 'apilado' ? 'h-20 w-auto' : 'h-8 w-auto'" />
+        <span class="titulo-marca" :class="orientacion === 'apilado' ? 'text-5xl' : 'text-2xl'">Barriopoli</span>
+    </span>
 </template>

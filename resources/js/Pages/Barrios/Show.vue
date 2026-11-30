@@ -1,31 +1,39 @@
 <script setup>
-import { computed } from 'vue'
-import { usePage, useRemember, Link } from '@inertiajs/vue3'
-import AppLayout from '@/layouts/AppLayout.vue'
-import MapaLayout from '@/layouts/MapaLayout.vue'
-import FavoritoBoton from '@/components/FavoritoBoton.vue'
-import MiBarrioBoton from '@/components/MiBarrioBoton.vue'
-import SiluetaBarrio from '@/components/marca/SiluetaBarrio.vue'
-import BlogBarrio from '@/components/blog/BlogBarrio.vue'
-import Icono from '@/components/ui/Icono.vue'
-import { nombreLegible } from '@/lib/texto'
+import { computed } from 'vue';
+import { usePage, useRemember, Link } from '@inertiajs/vue3';
+import AppLayout from '@/layouts/AppLayout.vue';
+import MapaLayout from '@/layouts/MapaLayout.vue';
+import FavoritoBoton from '@/components/FavoritoBoton.vue';
+import MiBarrioBoton from '@/components/MiBarrioBoton.vue';
+import SiluetaBarrio from '@/components/marca/SiluetaBarrio.vue';
+import BlogBarrio from '@/components/blog/BlogBarrio.vue';
+import Icono from '@/components/ui/Icono.vue';
+import { nombreLegible } from '@/lib/texto';
 
-defineOptions({ layout: [AppLayout, MapaLayout] })
+defineOptions({ layout: [AppLayout, MapaLayout] });
 
 const props = defineProps({
     barrio: { type: Object, required: true },
     eventos: { type: Array, default: () => [] },
-})
+});
 
-const page = usePage()
-const nombre = computed(() => nombreLegible(props.barrio.nombre))
-const blogAbierto = useRemember(false, `blog-abierto:${props.barrio.id}`)
+const page = usePage();
+const nombre = computed(() => nombreLegible(props.barrio.nombre));
+const blogAbierto = useRemember(false, `blog-abierto:${props.barrio.id}`);
 </script>
 
 <template>
-    <div class="pointer-events-auto relative mx-auto max-w-md rounded-tarjeta bg-white/95 p-4 shadow-flotante backdrop-blur">
+    <div
+        class="pointer-events-auto relative mx-auto max-w-md rounded-tarjeta bg-white/95 p-4 shadow-flotante backdrop-blur"
+    >
         <div class="flex items-center gap-3">
-            <SiluetaBarrio :key="barrio.id" :geojson="barrio.geojson" :contornos="3" :separacion="0.15" class="size-14 shrink-0" />
+            <SiluetaBarrio
+                :key="barrio.id"
+                :geojson="barrio.geojson"
+                :contornos="3"
+                :separacion="0.15"
+                class="size-14 shrink-0"
+            />
             <div class="min-w-0 flex-1">
                 <h1 class="titulo-marca truncate text-2xl text-violeta-700">{{ nombre }}</h1>
                 <p class="text-sm font-semibold text-niebla-600">

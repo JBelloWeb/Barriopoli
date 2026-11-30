@@ -11,7 +11,6 @@
     font-display: swap;
 }
 
-
 @theme {
     --font-sans: 'Rosario', ui-sans-serif, system-ui, sans-serif;
 
@@ -20,38 +19,33 @@
     --color-violeta-200: #d8c7f1;
     --color-violeta-300: #bba0e5;
     --color-violeta-400: #a483d9;
-    --color-violeta-500: #8e66cc; 
+    --color-violeta-500: #8e66cc;
     --color-violeta-600: #7752b8;
-    --color-violeta-700: #5f3f96; 
+    --color-violeta-700: #5f3f96;
     --color-violeta-800: #4a2f7a;
     --color-violeta-900: #33205a;
 
     --color-lila-100: #f1e6ff;
     --color-lila-200: #e0c8ff;
-    --color-lila-400: #b37dff; 
-
+    --color-lila-400: #b37dff;
 
     --color-durazno-50: #fff7ec;
     --color-durazno-100: #ffecd5;
-    --color-durazno-200: #ffdeb6; 
+    --color-durazno-200: #ffdeb6;
     --color-durazno-400: #f5b979;
 
-    --color-papel: #f6f7ee; 
-    --color-tinta: #080713; 
-
+    --color-papel: #f6f7ee;
+    --color-tinta: #080713;
 
     --color-niebla-100: #eeedf2;
     --color-niebla-200: #e2e0e9;
     --color-niebla-300: #c9c5d4;
-    --color-niebla-500: #7a7489; 
-    --color-niebla-600: #5d586b; 
+    --color-niebla-500: #7a7489;
+    --color-niebla-600: #5d586b;
 
     --color-exito: #1f7a4d;
     --color-alerta: #9a5b00;
     --color-error: #b42318;
-
-
-
 
     --radius-tarjeta: 1.5rem;
     --shadow-tarjeta: 0 10px 30px -12px rgb(95 63 150 / 0.28);
@@ -61,8 +55,11 @@
 }
 
 @layer base {
-    
-    *, ::after, ::before, ::backdrop, ::file-selector-button {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
         border-color: var(--color-niebla-200, currentColor);
     }
 
@@ -113,20 +110,29 @@
     letter-spacing: -0.01em;
 }
 
-.sheet-enter-active, .sheet-leave-active { 
-    transition: transform 240ms var(--ease-marca); 
+.sheet-enter-active,
+.sheet-leave-active {
+    transition: transform 240ms var(--ease-marca);
 }
-.sheet-enter-from, .sheet-leave-to { 
-    transform: translateY(100%); 
+.sheet-enter-from,
+.sheet-leave-to {
+    transform: translateY(100%);
 }
 
-.aviso { animation: aviso-salida 4s forwards; }
+.aviso {
+    animation: aviso-salida 4s forwards;
+}
 
 @keyframes aviso-salida {
-    0%, 85% { opacity: 1; }
-    100% { opacity: 0; visibility: hidden; }
+    0%,
+    85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
 }
-
 
 .contorno-expande {
     transform-box: fill-box;
@@ -136,11 +142,22 @@
 }
 
 @keyframes contorno-expansion {
-    from { opacity: 0; transform: scale(0.8); }
-    to { opacity: 1; transform: scale(1); }
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .sheet-enter-active, .sheet-leave-active { transition: none; }
-    .contorno-expande { animation: none; }
+    .sheet-enter-active,
+    .sheet-leave-active {
+        transition: none;
+    }
+    .contorno-expande {
+        animation: none;
+    }
 }

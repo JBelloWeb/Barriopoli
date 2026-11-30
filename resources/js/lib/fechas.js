@@ -29,3 +29,7 @@ export const formatearEvento = (inicio, fin) => {
   const mismoDia = formatearDia(inicio) === formatearDia(fin);
   return mismoDia ? `${desde} a ${formatearHora(fin)}` : `${desde} al ${formatearDia(fin)} · ${formatearHora(fin)}`;
 }
+
+const fechaLarga = new Intl.DateTimeFormat('es-AR', { timeZone: zona, day: 'numeric', month: 'long', year: 'numeric' });
+
+export const formatearFechaLarga = (iso) => limpiar(fechaLarga.format(new Date(iso)));

@@ -32,6 +32,8 @@
     tienda: 'M4 9 5.5 4h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M10 20v-5h4v5',
     filtro: 'M4 6h16M7 12h10M10 18h4',
     copiar: 'M9 9h10v11H9zM5 15V4h10',
+    libro: 'M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2zM5 20V5M9 7h6M9 11h6',
+    galeria: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   }
 
   const d = computed(() => ICONOS[props.nombre] ?? ICONOS.pin);

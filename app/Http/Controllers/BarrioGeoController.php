@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 class BarrioGeoController extends Controller
 {
     public const CLAVE_CACHE = 'geo.barrios.v1';
+
     private const TOLERANCIA = 0.00005;
 
     public function __invoke(): JsonResponse

@@ -48,6 +48,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $query->where('rol', Rol::Emprendedor)->whereNotNull('emprendimiento');
     }
+
     public function scopeBuscar(Builder $query, ?string $texto): Builder
     {
         return $query->when($texto, fn (Builder $q) => $q->where(fn (Builder $w) => $w

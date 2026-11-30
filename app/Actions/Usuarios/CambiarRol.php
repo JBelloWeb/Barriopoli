@@ -9,7 +9,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
-
 class CambiarRol
 {
     public function __invoke(User $moderador, User $usuario, Rol $rol, ?string $emprendimiento = null): void
@@ -23,7 +22,7 @@ class CambiarRol
         }
 
         DB::transaction(function () use ($moderador, $usuario, $rol, $emprendimiento) {
-            
+
             // Para que exista al menos uno
             if ($usuario->esModerador() && $rol !== Rol::Moderador
                 && User::where('rol', Rol::Moderador)->lockForUpdate()->count() <= 1) {

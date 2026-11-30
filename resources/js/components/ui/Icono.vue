@@ -1,17 +1,18 @@
 <script setup>
-  import { computed } from 'vue';
+import { computed } from 'vue';
 
-  const props = defineProps({
+const props = defineProps({
     nombre: { type: String, required: true },
-    relleno: { type: Boolean, default: false }, 
-  })
+    relleno: { type: Boolean, default: false },
+});
 
-  const ICONOS = {
+const ICONOS = {
     pin: 'M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
     lista: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
     calendario: 'M8 3v4M16 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',
     usuario: 'M20 21a8 8 0 0 0-16 0M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
-    corazon: 'M12 20s-7.5-4.6-9.2-9.3C1.6 7.4 3.8 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.4 0 5.6 3.4 4.4 6.7C19.5 15.4 12 20 12 20z',
+    corazon:
+        'M12 20s-7.5-4.6-9.2-9.3C1.6 7.4 3.8 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.4 0 5.6 3.4 4.4 6.7C19.5 15.4 12 20 12 20z',
     casa: 'M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z',
     mas: 'M12 5v14M5 12h14',
     cerrar: 'M6 6l12 12M18 6 6 18',
@@ -34,22 +35,22 @@
     copiar: 'M9 9h10v11H9zM5 15V4h10',
     libro: 'M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2zM5 20V5M9 7h6M9 11h6',
     galeria: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-  }
+};
 
-  const d = computed(() => ICONOS[props.nombre] ?? ICONOS.pin);
+const d = computed(() => ICONOS[props.nombre] ?? ICONOS.pin);
 </script>
 
 <template>
-  <svg
-    viewBox="0 0 24 24"
-    :fill="relleno ? 'currentColor' : 'none'"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-    class="size-6 shrink-0"
-  >
-    <path :d="d" />
-  </svg>
+    <svg
+        viewBox="0 0 24 24"
+        :fill="relleno ? 'currentColor' : 'none'"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="size-6 shrink-0"
+    >
+        <path :d="d" />
+    </svg>
 </template>

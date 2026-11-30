@@ -9,17 +9,17 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-   public function up(): void
-{
-    Schema::create('barrios', function (Blueprint $table) {
-        $table->id();
-        $table->string('nombre');
-        $table->string('slug')->unique();
-        $table->unsignedTinyInteger('comuna');
-        $table->json('geojson');
-        $table->timestamps();
-    });
-}
+    public function up(): void
+    {
+        Schema::create('barrios', function (Blueprint $table) {
+            $table->id();
+            $table->string('nombre');
+            $table->string('slug')->unique();
+            $table->unsignedTinyInteger('comuna');
+            $table->json('geojson');
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.

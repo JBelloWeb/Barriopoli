@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\BarrioGeoController;
+use Database\Seeders\BarrioSeeder;
+use Illuminate\Support\Facades\Cache;
+
 it('lista los barrios para el buscador', function () {
     $this->get('/barrios')->assertOk()->assertInertia(fn ($page) => $page
         ->component('Barrios/Index')
@@ -16,8 +20,8 @@ it('la agenda pide ingresar', function () {
 });
 
 it('sirve las siluetas simplificadas de los barrios como GeoJSON cacheable', function () {
-    $this->seed(Database\Seeders\BarrioSeeder::class);
-    Illuminate\Support\Facades\Cache::forget(App\Http\Controllers\BarrioGeoController::CLAVE_CACHE);
+    $this->seed(BarrioSeeder::class);
+    Cache::forget(BarrioGeoController::CLAVE_CACHE);
 
     $respuesta = $this->getJson('/geo/barrios.json')
         ->assertOk()
